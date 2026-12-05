@@ -37,7 +37,7 @@ class CoreServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Core\Translator\ApieTranslatorInterface::class,
-            array(
+            array (
               0 => 'apie.context',
             )
         );
@@ -53,7 +53,7 @@ class CoreServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Core\ContextBuilders\CreateEntityReferenceContextBuilder::class,
-            array(
+            array (
               0 => 'apie.core.context_builder',
             )
         );
@@ -69,7 +69,7 @@ class CoreServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Core\ContextBuilders\CreateEntityListContextBuilder::class,
-            array(
+            array (
               0 => 'apie.core.context_builder',
             )
         );
@@ -103,7 +103,7 @@ class CoreServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Core\Datalayers\GroupedDataLayer::class,
-            array(
+            array (
               0 => 'apie.context',
             )
         );
@@ -122,7 +122,7 @@ class CoreServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Core\Datalayers\InMemory\SessionDatalayer::class,
-            array(
+            array (
               0 => 'apie.datalayer',
             )
         );
@@ -164,7 +164,7 @@ class CoreServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\Core\FileStorage\ChainedFileStorage::class,
-            array(
+            array (
               0 => 'apie.context',
             )
         );

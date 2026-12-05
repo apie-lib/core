@@ -101,7 +101,7 @@ final class ApieLib
 
     public const APIE_FORM_ELEMENTS = '0.7.0';
 
-    public const APIE_STACKTRACE = '0.1.6';
+    public const APIE_STACKTRACE = '0.1.7';
 
     private static ClockInterface $clock;
 
