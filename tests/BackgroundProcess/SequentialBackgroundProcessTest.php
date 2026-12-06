@@ -9,13 +9,13 @@ use Apie\Core\BackgroundProcess\BackgroundProcessStatus;
 use Apie\Core\BackgroundProcess\SequentialBackgroundProcess;
 use Apie\Core\Context\ApieContext;
 use Apie\Core\Lists\ItemHashmap;
+use Apie\Fixtures\TestHelpers\ObjectTestCase;
 use Beste\Clock\FrozenClock;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
 use Psr\Clock\ClockInterface;
 
-class SequentialBackgroundProcessTest extends TestCase
+class SequentialBackgroundProcessTest extends ObjectTestCase
 {
     private ClockInterface $mockClock;
     private DateTimeImmutable $fixedTime;
@@ -26,6 +26,35 @@ class SequentialBackgroundProcessTest extends TestCase
         $this->fixedTime = new DateTimeImmutable('2025-07-12 12:00:00');
         $this->mockClock = FrozenClock::at($this->fixedTime);
         ApieLib::setPsrClock($this->mockClock);
+    }
+
+    protected static function testCount(): int
+    {
+        return 5;
+    }
+    public static function className(): string
+    {
+        return SequentialBackgroundProcess::class;
+    }
+
+    public static function getOpenApiSchemaForCreation(): array
+    {
+        return [
+            'type' => 'object',
+            'properties' => [
+                'backgroundProcessDeclaration' => [
+                    '$ref' => '#/components/schemas/BackgroundProcessDeclaration-post',
+                ],
+                'payload' => [
+                    'oneOf' => [
+                        ['$ref' => '#/components/schemas/ItemHashmap-post'],
+                        ['$ref' => '#/components/schemas/ItemList-post'],
+                    ],
+                    'nullable' => false,
+                ],
+            ],
+            'required' => ['backgroundProcessDeclaration', 'payload'],
+        ];
     }
 
     /**
