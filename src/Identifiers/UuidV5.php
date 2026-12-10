@@ -8,6 +8,11 @@ use Ramsey\Uuid\Uuid as RamseyUuid;
 #[FakeMethod("createRandom")]
 class UuidV5 extends Uuid
 {
+    protected static function getUuidVersion(): ?int
+    {
+        return 5;
+    }
+
     public static function createRandom(Generator $generator): self
     {
         return static::fromNative(RamseyUuid::uuid5(

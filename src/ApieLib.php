@@ -7,6 +7,8 @@ use Apie\Core\Permissions\PermissionInterface;
 use Apie\Core\Permissions\SerializedPermission;
 use Apie\Core\Translator\ValueObjects\AbstractTranslation;
 use Apie\Core\Translator\ValueObjects\AuditLogEventMessage;
+use Apie\Core\Translator\ValueObjects\BrowserTitle;
+use Apie\Core\Translator\ValueObjects\CmsCommonText;
 use Apie\Core\Translator\ValueObjects\CreateFormFieldProperty;
 use Apie\Core\Translator\ValueObjects\FormFieldProperty;
 use Apie\Core\Translator\ValueObjects\MenuHeader;
@@ -38,6 +40,7 @@ final class ApieLib
     private static $aliases = [
         AbstractTranslation::class => MenuHeader::class
             . '|' . AuditLogEventMessage::class
+            . '|' . BrowserTitle::class
             . '|' . CreateFormFieldProperty::class
             . '|' . FormFieldProperty::class
             . '|' . ResourceOverviewHeader::class
@@ -49,7 +52,8 @@ final class ApieLib
             . '|' . ResourceCustomGlobalActionResourceHeader::class
             . '|' . ResourceModifyResourceButtonLabel::class
             . '|' . ResourceModifyResourceHeader::class
-            . '|' . ResourceName::class,
+            . '|' . ResourceName::class
+            . '|' . CmsCommonText::class,
         PermissionInterface::class => SerializedPermission::class,
         AuditEvent::class => 'Apie\Common\Other\Audit\AuditCreate|Apie\Common\Other\Audit\AuditModified|Apie\Common\Other\Audit\AuditRemoved|Apie\Common\Other\Audit\AuditRead|Apie\Common\Other\Audit\AuditMethodCalled'
     ];

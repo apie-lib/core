@@ -7,6 +7,11 @@ use Ramsey\Uuid\Uuid as RamseyUuid;
 #[FakeMethod("createRandom")]
 class UuidV4 extends Uuid
 {
+    protected static function getUuidVersion(): ?int
+    {
+        return 4;
+    }
+
     /**
      * @return static
      */

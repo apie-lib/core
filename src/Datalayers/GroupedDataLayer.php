@@ -11,7 +11,7 @@ use Apie\Core\Lists\StringSet;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use ReflectionClass;
 
-final class GroupedDataLayer implements ApieDatalayerWithFilters, ApieDatalayer, ApieDatalayerWithSupport
+final class GroupedDataLayer implements ApieDatalayerWithFilters, ApieDatalayer, ApieDatalayerWithSupport, ApieDatalayerWithEtag
 {
     public function __construct(
         private readonly DataLayerByBoundedContext $hashmap,
@@ -31,6 +31,15 @@ final class GroupedDataLayer implements ApieDatalayerWithFilters, ApieDatalayer,
             return $datalayer->isSupported($instance, $boundedContextId);
         }
         return true;
+    }
+
+    public function getEtag(ReflectionClass $class, BoundedContextId $boundedContextId): ?string
+    {
+        $datalayer = $this->hashmap->pickDataLayerFor($class, $boundedContextId);
+        if ($datalayer instanceof ApieDatalayerWithEtag) {
+            return $datalayer->getEtag($class, $boundedContextId);
+        }
+        return null;
     }
 
     public function getFilterColumns(ReflectionClass $class, BoundedContextId $boundedContextId): ?StringSet

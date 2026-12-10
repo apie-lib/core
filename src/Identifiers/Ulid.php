@@ -15,8 +15,7 @@ class Ulid implements HasRegexValueObjectInterface
 
     public static function getRegularExpression(): string
     {
-        // TODO stricter base58
-        return '/^[a-zA-Z0-9]{22}$/i';
+        return '/^[1-9A-HJ-NP-Za-km-z]{22}$/';
     }
 
     public static function createRandom(): static

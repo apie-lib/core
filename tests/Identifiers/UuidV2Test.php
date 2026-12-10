@@ -30,7 +30,7 @@ class UuidV2Test extends TestCase
 
     public static function inputProvider()
     {
-        yield ['123e4567-e89b-12d3-a456-426614174000', '123e4567-e89b-12d3-a456-426614174000'];
+        yield ['123e4567-e89b-22d3-a456-426614174000', '123e4567-e89b-22d3-a456-426614174000'];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('invalidProvider')]
@@ -54,6 +54,7 @@ class UuidV2Test extends TestCase
         yield ['pascal_case_slug'];
         yield ['123e4567-g89b-12d3-a456-426614179000'];
         yield ['123e4567-e89b-12d3-a456-4266141740001'];
+        yield 'other uuid version' => ['123e4567-e89b-32d3-a456-426614174000'];
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

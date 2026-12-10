@@ -51,6 +51,17 @@ abstract class AbstractTranslation implements HasRegexValueObjectInterface
         }
     }
 
+    /**
+     * Creates a readable label from the last segment of a section like 'properties.firstName'.
+     */
+    final protected function humanizeLastSegment(string $section): string
+    {
+        $segment = ltrim(strrchr('.' . $section, '.') ?: '', '.');
+        $words = preg_replace('/(?<=[a-z0-9])(?=[A-Z])|[_\-]+/', ' ', $segment);
+
+        return ucfirst(strtolower(trim($words)));
+    }
+
     public function getPlaceholders(): ItemHashmap
     {
         return $this->placeholderValue;

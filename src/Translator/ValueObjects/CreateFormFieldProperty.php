@@ -15,7 +15,7 @@ final class CreateFormFieldProperty extends AbstractTranslation
 
     public function getFallbackText(): string
     {
-        return strstr($this->middleSection, '.');
+        return $this->humanizeLastSegment($this->middleSection);
     }
 
     /**
