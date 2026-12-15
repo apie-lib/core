@@ -27,7 +27,7 @@ final class DtoStrategy implements StrategyInterface
 
     private function isReadOnly(ReflectionProperty $property, bool $setterHooks): bool
     {
-        if (PHP_VERSION_ID > 80400 && $setterHooks) {
+        if ($setterHooks) {
             $modifiers = $property->getModifiers();
             if ($modifiers & (ReflectionProperty::IS_PROTECTED_SET|ReflectionProperty::IS_PRIVATE_SET)) {
                 return true;

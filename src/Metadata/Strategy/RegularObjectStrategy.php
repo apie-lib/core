@@ -57,10 +57,7 @@ final class RegularObjectStrategy implements StrategyInterface
             if (($property->isReadOnly() && !$property->isPromoted()) || !$context->appliesToContext($property, false)) {
                 continue;
             }
-            $optional = false;
-            if (PHP_VERSION_ID >= 80400) {
-                $optional = !empty($property->getHooks());
-            }
+            $optional = !empty($property->getHooks());
             $list[$property->getName()] = new PublicProperty($property, $optional, true);
         }
         foreach ($this->class->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {

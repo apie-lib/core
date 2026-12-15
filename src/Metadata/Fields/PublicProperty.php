@@ -29,17 +29,15 @@ final class PublicProperty implements FieldWithPossibleDefaultValue, GetterInter
     ) {
         $hasDefaultValue = $this->hasDefaultValue();
         $this->field = 'never' !== (string) $this->property->getType();
-        if (PHP_VERSION_ID >= 80400) {
-            if ($this->setterHooks) {
-                $settableType = $this->property->getSettableType();
-                if ('never' === (string) $settableType) {
-                    $this->field = false;
-                }
-            } elseif (null === $this->property->getHook(\PropertyHookType::Get)
-                && null !== $this->property->getHook(\PropertyHookType::Set)
-                && $this->property->isVirtual()) {
+        if ($this->setterHooks) {
+            $settableType = $this->property->getSettableType();
+            if ('never' === (string) $settableType) {
                 $this->field = false;
             }
+        } elseif (null === $this->property->getHook(\PropertyHookType::Get)
+            && null !== $this->property->getHook(\PropertyHookType::Set)
+            && $this->property->isVirtual()) {
+            $this->field = false;
         }
 
         $this->required = !$optional

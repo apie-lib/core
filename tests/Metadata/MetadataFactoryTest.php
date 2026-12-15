@@ -43,7 +43,6 @@ use Apie\Fixtures\Entities\Polymorphic\Animal;
 use Apie\Fixtures\Entities\Polymorphic\Cow;
 use Apie\Fixtures\Entities\Polymorphic\MixedTypes;
 use Apie\Fixtures\Enums\EmptyEnum;
-use Apie\Fixtures\FuturePhpVersion;
 use Apie\Fixtures\Identifiers\UserAutoincrementIdentifier;
 use Apie\Fixtures\Lists\ImmutableStringOrIntHashmap;
 use Apie\Fixtures\Lists\ImmutableStringOrIntList;
@@ -67,9 +66,6 @@ class MetadataFactoryTest extends TestCase
     public static function setUpBeforeClass(): void
     {
         ApieLib::resetAliases();
-        if (PHP_VERSION_ID >= 80400) {
-            FuturePhpVersion::loadPhp84Classes();
-        }
     }
     #[\PHPUnit\Framework\Attributes\DataProvider('provideStrategy')]
     public function testGetMetadataStrategy(string $expectedStrategyClass, string $input)
@@ -143,12 +139,10 @@ class MetadataFactoryTest extends TestCase
             ];
         }
 
-        if (PHP_VERSION_ID >= 80400) {
-            yield 'Object with property hooks' => [
-                RegularObjectStrategy::class,
-                PropertyHooks::class,
-            ];
-        }
+        yield 'Object with property hooks' => [
+            RegularObjectStrategy::class,
+            PropertyHooks::class,
+        ];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('getScalarForTypeProvider')]
@@ -474,50 +468,48 @@ class MetadataFactoryTest extends TestCase
             CompositeValueObjectWithOptionalFields::class,
             $context
         ];
-        if (PHP_VERSION_ID >= 80400) {
-            yield 'Object with property hooks creation' => [
-                ['name', 'virtualSetter', 'virtual'],
-                ['name'],
-                'getCreationMetadata',
-                PropertyHooks::class,
-                $context
-            ];
-            yield 'Object with property hooks modification' => [
-                ['name', 'virtualSetter', 'virtual'],
-                [],
-                'getModificationMetadata',
-                PropertyHooks::class,
-                $context
-            ];
-            yield 'Object with property hooks retrieval' => [
-                ['name', 'virtualSetter', 'virtual'],
-                ['name', 'virtual'],
-                'getResultMetadata',
-                PropertyHooks::class,
-                $context
-            ];
-            yield 'Object with async visibility creation' => [
-                ['name', 'option'],
-                ['name', 'option'],
-                'getCreationMetadata',
-                AsyncVisibility::class,
-                $context
-            ];
-            yield 'Object with async visibility modification' => [
-                [],
-                [],
-                'getModificationMetadata',
-                AsyncVisibility::class,
-                $context
-            ];
-            yield 'Object with async visibility retrieval' => [
-                ['name', 'option'],
-                ['name', 'option'],
-                'getResultMetadata',
-                AsyncVisibility::class,
-                $context
-            ];
-        }
+        yield 'Object with property hooks creation' => [
+            ['name', 'virtualSetter', 'virtual'],
+            ['name'],
+            'getCreationMetadata',
+            PropertyHooks::class,
+            $context
+        ];
+        yield 'Object with property hooks modification' => [
+            ['name', 'virtualSetter', 'virtual'],
+            [],
+            'getModificationMetadata',
+            PropertyHooks::class,
+            $context
+        ];
+        yield 'Object with property hooks retrieval' => [
+            ['name', 'virtualSetter', 'virtual'],
+            ['name', 'virtual'],
+            'getResultMetadata',
+            PropertyHooks::class,
+            $context
+        ];
+        yield 'Object with async visibility creation' => [
+            ['name', 'option'],
+            ['name', 'option'],
+            'getCreationMetadata',
+            AsyncVisibility::class,
+            $context
+        ];
+        yield 'Object with async visibility modification' => [
+            [],
+            [],
+            'getModificationMetadata',
+            AsyncVisibility::class,
+            $context
+        ];
+        yield 'Object with async visibility retrieval' => [
+            ['name', 'option'],
+            ['name', 'option'],
+            'getResultMetadata',
+            AsyncVisibility::class,
+            $context
+        ];
     }
 
     #[Test]
