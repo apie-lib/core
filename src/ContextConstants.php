@@ -183,4 +183,10 @@ final class ContextConstants
      * url generator, but for Laravel the only way to do this is adding a config to the apie library.
      */
     public const LOGOUT_URL = 'logout_url';
+
+    /**
+     * Set on every context used by the oauth server. Add #[Requires(ContextConstants::OAUTH)] to a verifyAuthentication
+     * method to make a login method that only exists in oauth and not as REST API call, console command or CMS action.
+     */
+    public const OAUTH = 'oauth';
 }
